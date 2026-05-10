@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINPresence — AI Career Suite for CA, CMA, CS, ACCA & MBA Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;--bg:#f0f6ff;--blue:#2563eb;--blue-mid:#3b82f6;
+  --blue-light:#93c5fd;--blue-pale:#dbeafe;--blue-palest:#eff6ff;
+  --navy:#1e3a5f;--navy-mid:#2d5282;--text:#1a2b45;--text-mid:#3d556e;
+  --text-soft:#6b8099;--border:#c7ddf8;--border-soft:#e0edfb;
+  --shadow-sm:0 1px 6px rgba(37,99,235,0.07);--shadow:0 2px 14px rgba(37,99,235,0.09);
+  --shadow-md:0 6px 28px rgba(37,99,235,0.13);--radius:16px;--radius-sm:10px;
+  --green:#059669;--green-pale:#d1fae5;--green-mid:#10b981;
+  --violet:#7c3aed;--violet-pale:#ede9fe;--violet-mid:#8b5cf6;
+  --amber:#d97706;--amber-pale:#fef3c7;--red:#dc2626;--red-pale:#fef2f2;
+  --orange:#ea580c;--orange-pale:#fff7ed;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 65% 45% at 5% -5%,rgba(147,197,253,0.4) 0%,transparent 55%),radial-gradient(ellipse 45% 35% at 95% 105%,rgba(59,130,246,0.18) 0%,transparent 55%);pointer-events:none;z-index:0;}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border-bottom:1.5px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-logo{width:34px;height:34px;background:linear-gradient(135deg,#1d4ed8,var(--blue-mid));border-radius:9px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:800;box-shadow:0 3px 10px rgba(37,99,235,0.32);}
+.nav-name{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-0.4px;}
+.nav-name span{color:var(--blue);}
+.nav-badge{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-pale);border:1px solid var(--border);border-radius:100px;padding:4px 12px;}
+
+/* CONTAINER */
+.container{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:32px 20px 80px;}
+
+/* HEADER */
+header{text-align:center;margin-bottom:32px;animation:fadeDown 0.7s cubic-bezier(0.22,1,0.36,1) both;}
+.header-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:100px;padding:6px 16px 6px 9px;margin-bottom:20px;box-shadow:var(--shadow);}
+.eyebrow-dot{width:22px;height:22px;background:linear-gradient(135deg,#60a5fa,var(--blue));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;}
+.eyebrow-text{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:0.04em;}
+h1{font-family:'Fraunces',serif;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:700;line-height:1.1;color:var(--navy);margin-bottom:14px;letter-spacing:-0.5px;}
+h1 em{font-style:italic;background:linear-gradient(135deg,#1d4ed8,var(--blue-mid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.subtitle{font-size:15px;color:var(--text-soft);max-width:520px;margin:0 auto 20px;line-height:1.7;}
+.header-chips{display:inline-flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.h-chip{display:flex;align-items:center;gap:5px;background:var(--white);border:1px solid var(--border);border-radius:100px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text-mid);box-shadow:var(--shadow-sm);}
+.dot{width:7px;height:7px;border-radius:50%;}
+.dot-blue{background:var(--blue);}.dot-green{background:var(--green);}.dot-violet{background:var(--violet);}.dot-orange{background:var(--orange);}
+
+/* MODE SWITCHER */
+.mode-switcher{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:24px;box-shadow:var(--shadow);animation:fadeUp 0.5s ease both 0.1s;}
+.mode-btn{padding:10px 8px;border-radius:10px;border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(--text-soft);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;}
+.mode-btn:hover{background:var(--bg);color:var(--text-mid);}
+.mode-btn.active-blue{background:var(--blue);color:white;box-shadow:0 3px 14px rgba(37,99,235,0.32);}
+.mode-btn.active-violet{background:var(--violet);color:white;box-shadow:0 3px 14px rgba(124,58,237,0.32);}
+.mode-btn.active-green{background:var(--green);color:white;box-shadow:0 3px 14px rgba(5,150,105,0.32);}
+.mode-btn.active-orange{background:var(--orange);color:white;box-shadow:0 3px 14px rgba(234,88,12,0.32);}
+.mode-icon{font-size:14px;}
+@media(max-width:480px){.mode-switcher{grid-template-columns:repeat(2,1fr);}}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border-soft);border-radius:20px;padding:26px;margin-bottom:14px;box-shadow:var(--shadow);animation:fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;transition:box-shadow 0.2s;}
+.card:hover{box-shadow:var(--shadow-md);}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid var(--border-soft);}
+.card-icon{width:40px;height:40px;border-radius:11px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border);}
+.card-icon.violet{background:var(--violet-pale);border-color:#c4b5fd;}
+.card-icon.green{background:var(--green-pale);border-color:#6ee7b7;}
+.card-icon.orange{background:var(--orange-pale);border-color:#fdba74;}
+.card-title{font-size:15px;font-weight:700;color:var(--navy);}
+.card-desc{font-size:12px;color:var(--text-soft);margin-top:2px;line-height:1.4;}
+
+/* FORM */
+label{display:block;font-size:13px;font-weight:700;color:var(--text-mid);margin-bottom:8px;}
+.opt{font-size:11px;font-weight:400;color:var(--text-soft);margin-left:4px;}
+input[type="text"],input[type="email"],input[type="number"],textarea,select{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:400;transition:all 0.18s;outline:none;appearance:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);background:var(--white);box-shadow:0 0 0 3px rgba(37,99,235,0.1);}
+input::placeholder,textarea::placeholder{color:var(--text-soft);opacity:0.65;}
+select option{background:white;color:var(--text);}
+textarea{resize:vertical;min-height:88px;line-height:1.65;}
+.form-row{margin-bottom:18px;}
+.form-row:last-child{margin-bottom:0;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+@media(max-width:580px){.form-grid{grid-template-columns:1fr;}}
+.char-counter{text-align:right;font-size:11px;color:var(--text-soft);margin-top:4px;}
+.section-label{font-size:11px;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* DOMAIN GRID */
+.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px;}
+@media(max-width:540px){.domain-grid{grid-template-columns:repeat(2,1fr);}}
+.domain-btn{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 10px;cursor:pointer;background:var(--bg);text-align:center;transition:all 0.18s;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.domain-btn:hover{border-color:var(--blue-light);background:var(--blue-palest);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.domain-btn.active{border-color:var(--blue);background:var(--blue-pale);box-shadow:0 0 0 3px rgba(37,99,235,0.12);}
+.domain-icon{font-size:22px;line-height:1;}
+.domain-label{font-size:11px;font-weight:800;color:var(--navy);}
+.domain-sub{font-size:10px;color:var(--text-soft);line-height:1.3;}
+.domain-btn.active .domain-label{color:var(--blue);}
+
+/* EXP CARDS */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px;}
+@media(max-width:540px){.exp-grid{grid-template-columns:1fr;}}
+.exp-card{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:15px 13px;cursor:pointer;background:var(--bg);transition:all 0.18s;}
+.exp-card:hover{border-color:var(--blue-light);background:var(--blue-palest);transform:translateY(-2px);}
+.exp-card.active{border-color:var(--blue);background:var(--blue-pale);box-shadow:0 0 0 3px rgba(37,99,235,0.12);}
+.exp-icon{font-size:24px;display:block;margin-bottom:8px;}
+.exp-label{font-size:12px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.exp-desc{font-size:11px;color:var(--text-soft);line-height:1.4;}
+.exp-card.active .exp-label{color:var(--blue);}
+
+/* POST TYPES */
+.post-type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:4px;}
+@media(max-width:540px){.post-type-grid{grid-template-columns:1fr;}}
+.post-type-btn{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:13px;cursor:pointer;background:var(--bg);display:flex;align-items:center;gap:11px;transition:all 0.18s;}
+.post-type-btn:hover{border-color:var(--blue-light);background:var(--blue-palest);transform:translateY(-1px);}
+.post-type-btn.active{border-color:var(--blue);background:var(--blue-pale);box-shadow:0 0 0 3px rgba(37,99,235,0.12);}
+.pt-icon{width:36px;height:36px;border-radius:9px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1px solid var(--border);}
+.post-type-btn.active .pt-icon{background:var(--blue-palest);border-color:var(--blue-light);}
+.pt-text{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:1px;}
+.pt-sub{font-size:11px;color:var(--text-soft);line-height:1.3;}
+.post-type-btn.active .pt-text{color:var(--blue);}
+
+/* PILLS */
+.pill-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;}
+.pill{padding:6px 14px;border-radius:100px;border:1.5px solid var(--border);font-size:12px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.15s;background:var(--bg);white-space:nowrap;}
+.pill:hover{border-color:var(--blue-light);color:var(--blue);background:var(--blue-palest);}
+.pill.active{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 10px rgba(37,99,235,0.28);}
+
+/* TONE SLIDER */
+.tone-wrap{margin-top:5px;}
+.tone-labels{display:flex;justify-content:space-between;margin-bottom:9px;}
+.tone-lbl{font-size:11px;font-weight:700;color:var(--text-soft);background:var(--bg);border:1px solid var(--border);border-radius:100px;padding:3px 10px;}
+input[type="range"]{width:100%;appearance:none;height:4px;background:linear-gradient(to right,var(--blue) 40%,var(--border) 40%);border-radius:4px;outline:none;cursor:pointer;border:none;padding:0;}
+input[type="range"]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:white;border:2.5px solid var(--blue);box-shadow:0 2px 8px rgba(37,99,235,0.28);cursor:pointer;}
+
+/* ADVANCED */
+.advanced-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--blue);font-size:12px;font-weight:700;user-select:none;margin-top:8px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--blue-palest);transition:all 0.15s;}
+.advanced-toggle:hover{background:var(--blue-pale);}
+.advanced-toggle .arrow{transition:transform 0.2s;font-size:9px;}
+.advanced-toggle.open .arrow{transform:rotate(180deg);}
+.advanced-panel{display:none;margin-top:18px;padding-top:18px;border-top:1px dashed var(--border);}
+.advanced-panel.open{display:block;}
+
+/* INFO BANNER */
+.info-banner{background:var(--blue-palest);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;font-size:13px;color:var(--navy-mid);display:flex;align-items:flex-start;gap:8px;margin-bottom:11px;line-height:1.55;}
+.info-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+
+/* BUTTONS */
+.btn-generate{width:100%;padding:16px 28px;background:linear-gradient(135deg,#1d4ed8,var(--blue-mid));color:white;border:none;border-radius:var(--radius);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 20px rgba(37,99,235,0.35);margin-top:10px;}
+.btn-generate:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,99,235,0.42);}
+.btn-generate:active{transform:translateY(0);}
+.btn-generate:disabled{opacity:0.6;cursor:not-allowed;transform:none;box-shadow:0 2px 8px rgba(37,99,235,0.2);}
+.btn-generate.violet-btn{background:linear-gradient(135deg,#5b21b6,var(--violet));box-shadow:0 4px 20px rgba(124,58,237,0.35);}
+.btn-generate.violet-btn:hover{box-shadow:0 10px 32px rgba(124,58,237,0.42);}
+.btn-generate.green-btn{background:linear-gradient(135deg,#065f46,var(--green-mid));box-shadow:0 4px 20px rgba(5,150,105,0.35);}
+.btn-generate.green-btn:hover{box-shadow:0 10px 32px rgba(5,150,105,0.42);}
+.btn-generate.orange-btn{background:linear-gradient(135deg,#c2410c,var(--orange));box-shadow:0 4px 20px rgba(234,88,12,0.35);}
+.btn-generate.orange-btn:hover{box-shadow:0 10px 32px rgba(234,88,12,0.42);}
+
+.btn-action{padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--white);color:var(--text-mid);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:5px;}
+.btn-action:hover{border-color:var(--blue-light);color:var(--blue);background:var(--blue-palest);}
+.btn-action.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 8px rgba(37,99,235,0.25);}
+.btn-action.primary:hover{background:#1d4ed8;}
+.btn-action.green{background:var(--green);border-color:var(--green);color:white;}
+.btn-action.violet-action{background:var(--violet);border-color:var(--violet);color:white;}
+.btn-action.orange-action{background:var(--orange);border-color:var(--orange);color:white;}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:12px;margin:28px 0;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.divider-text{font-size:11px;font-weight:800;color:var(--text-soft);letter-spacing:0.1em;text-transform:uppercase;background:var(--white);border:1px solid var(--border);border-radius:100px;padding:4px 12px;}
+
+/* CAPTION OUTPUT */
+#output-section{display:none;}#output-section.visible{display:block;animation:fadeUp 0.5s ease both;}
+.output-card{border:1.5px solid var(--blue-light);}
+.caption-tabs{display:flex;gap:4px;margin-bottom:12px;background:var(--bg);border-radius:var(--radius-sm);padding:4px;border:1px solid var(--border);}
+.caption-tab{flex:1;padding:8px;border-radius:7px;border:none;background:transparent;color:var(--text-soft);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.caption-tab:hover{color:var(--blue);background:var(--white);}
+.caption-tab.active{background:var(--white);color:var(--blue);box-shadow:0 1px 5px rgba(37,99,235,0.14);}
+.caption-output{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:20px;font-size:14px;line-height:1.82;color:var(--text);white-space:pre-wrap;min-height:130px;}
+.caption-output.streaming,.series-post-body.streaming,.resume-stream.streaming,.rb-ai-output.streaming{border-color:var(--blue-light);background:var(--blue-palest);}
+.caption-output.streaming::after,.series-post-body.streaming::after,.resume-stream.streaming::after,.rb-ai-output.streaming::after{content:'▋';animation:blink 0.7s step-end infinite;color:var(--blue);}
+@keyframes blink{50%{opacity:0;}}
+.hashtag-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.hashtag-pill{padding:4px 11px;border-radius:100px;background:var(--blue-pale);border:1px solid var(--border);font-size:12px;color:var(--blue);font-weight:700;}
+.caption-actions{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap;}
+
+/* LOADING */
+.loading-spinner{width:17px;height:17px;border:2.5px solid rgba(255,255,255,0.35);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ERROR */
+.error-msg{background:var(--red-pale);border:1.5px solid #fca5a5;border-radius:var(--radius-sm);padding:12px 15px;font-size:13px;color:var(--red);font-weight:600;display:none;margin-bottom:10px;gap:7px;}
+.error-msg.visible{display:flex;align-items:center;}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px 24px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg);position:relative;overflow:hidden;}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--blue);background:var(--blue-palest);box-shadow:0 0 0 4px rgba(37,99,235,0.1);}
+.upload-zone.has-file{border-style:solid;border-color:var(--green);background:var(--green-pale);}
+.upload-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;background:none;border:none;padding:0;}
+.upload-icon{font-size:36px;margin-bottom:12px;display:block;}
+.upload-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+.upload-sub{font-size:13px;color:var(--text-soft);line-height:1.5;}
+.upload-formats{font-size:11px;color:var(--text-soft);margin-top:8px;font-weight:600;}
+.file-info{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid #6ee7b7;border-radius:9px;padding:11px 14px;margin-top:12px;}
+.file-icon{font-size:20px;}
+.file-name{font-size:13px;font-weight:700;color:var(--navy);}
+.file-size{font-size:11px;color:var(--text-soft);}
+.file-remove{margin-left:auto;font-size:16px;cursor:pointer;color:var(--text-soft);transition:color 0.15s;}
+.file-remove:hover{color:var(--red);}
+
+/* RESUME ANALYSER */
+#resume-output{display:none;}#resume-output.visible{display:block;animation:fadeUp 0.5s ease both;}
+.analysis-tabs{display:flex;gap:4px;margin-bottom:18px;background:var(--bg);border-radius:var(--radius-sm);padding:4px;border:1px solid var(--border);flex-wrap:wrap;}
+.analysis-tab{flex:1;min-width:90px;padding:8px 10px;border-radius:7px;border:none;background:transparent;color:var(--text-soft);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.analysis-tab:hover{color:var(--violet);background:var(--white);}
+.analysis-tab.active{background:var(--violet);color:white;}
+.analysis-panel{display:none;}.analysis-panel.active{display:block;}
+.resume-stream{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:20px;font-size:14px;line-height:1.8;color:var(--text);white-space:pre-wrap;min-height:180px;}
+
+/* RESUME BUILDER */
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:24px;overflow-x:auto;padding-bottom:4px;}
+.step-item{display:flex;flex-direction:column;align-items:center;flex:1;min-width:55px;position:relative;}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:16px;left:60%;width:80%;height:2px;background:var(--border);}
+.step-item.done:not(:last-child)::after{background:var(--green);}
+.step-circle{width:32px;height:32px;border-radius:50%;background:var(--white);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--text-soft);z-index:1;transition:all 0.3s;cursor:pointer;}
+.step-item.active .step-circle{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 0 0 4px rgba(37,99,235,0.15);}
+.step-item.done .step-circle{background:var(--green);border-color:var(--green);color:white;}
+.step-lbl{font-size:10px;font-weight:700;color:var(--text-soft);margin-top:5px;text-align:center;white-space:nowrap;}
+.step-item.active .step-lbl{color:var(--blue);font-weight:800;}
+.step-item.done .step-lbl{color:var(--green);}
+.builder-panel{display:none;animation:fadeUp 0.4s ease both;}
+.builder-panel.active{display:block;}
+.exp-entry{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:18px;margin-bottom:12px;}
+.exp-entry-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.exp-entry-title{font-size:13px;font-weight:800;color:var(--navy);}
+.exp-entry-remove{font-size:14px;cursor:pointer;color:var(--text-soft);padding:4px;border-radius:5px;transition:all 0.15s;border:none;background:none;}
+.exp-entry-remove:hover{color:var(--red);background:var(--red-pale);}
+.add-btn{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;border:1.5px dashed var(--border);background:var(--bg);color:var(--blue);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-btn:hover{border-color:var(--blue);background:var(--blue-palest);}
+.bullet-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}
+.bullet-row textarea{min-height:56px;font-size:13px;}
+.bullet-polished{background:var(--green-pale);border:1px solid #6ee7b7;border-radius:7px;padding:10px 13px;font-size:13px;color:var(--text);line-height:1.65;margin-top:6px;display:none;}
+.bullet-polished.visible{display:block;}
+.polish-btn{padding:7px 12px;border-radius:7px;border:1px solid var(--border);background:var(--white);color:var(--green);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.polish-btn:hover{background:var(--green-pale);border-color:#6ee7b7;}
+.polish-btn:disabled{opacity:0.5;cursor:not-allowed;}
+#resume-preview-section{display:none;}#resume-preview-section.visible{display:block;animation:fadeUp 0.5s ease both;}
+.resume-preview{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:40px;box-shadow:var(--shadow-md);max-width:700px;margin:0 auto;}
+.rp-header{border-bottom:2px solid var(--blue);padding-bottom:16px;margin-bottom:18px;}
+.rp-name{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--navy);}
+.rp-role{font-size:13px;color:var(--blue);font-weight:700;margin:3px 0;}
+.rp-contact{font-size:12px;color:var(--text-soft);display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;}
+.rp-section-title{font-size:10px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:0.12em;margin:18px 0 8px;border-left:3px solid var(--blue);padding-left:9px;}
+.rp-summary{font-size:13px;color:var(--text);line-height:1.7;}
+.rp-exp-item{margin-bottom:14px;}
+.rp-exp-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;}
+.rp-exp-role{font-size:13px;font-weight:800;color:var(--navy);}
+.rp-exp-dates{font-size:11px;color:var(--text-soft);}
+.rp-exp-company{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:5px;}
+.rp-bullets{list-style:none;padding:0;}
+.rp-bullets li{font-size:12px;color:var(--text);line-height:1.65;padding:2px 0 2px 13px;position:relative;}
+.rp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--blue);font-size:10px;top:4px;}
+.rp-edu-item{margin-bottom:8px;}
+.rp-edu-deg{font-size:12px;font-weight:800;color:var(--navy);}
+.rp-edu-inst{font-size:11px;color:var(--text-soft);}
+.rp-skills-wrap{display:flex;flex-wrap:wrap;gap:5px;}
+.rp-skill-tag{background:var(--blue-pale);border-radius:100px;padding:3px 9px;font-size:11px;color:var(--navy);font-weight:600;}
+.preview-actions{display:flex;gap:9px;margin-top:16px;justify-content:flex-end;flex-wrap:wrap;}
+.rb-ai-card{background:var(--white);border:1.5px solid #6ee7b7;border-radius:var(--radius-sm);padding:14px;}
+.rb-ai-label{font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;}
+.rb-ai-output{font-size:13px;color:var(--text);line-height:1.7;min-height:40px;}
+
+/* ── SERIES PLANNER ── */
+#series-section{display:none;}
+#series-output{display:none;}#series-output.visible{display:block;animation:fadeUp 0.5s ease both;}
+
+.series-count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:4px;}
+@media(max-width:480px){.series-count-grid{grid-template-columns:repeat(2,1fr);}}
+.count-btn{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 10px;cursor:pointer;background:var(--bg);text-align:center;transition:all 0.18s;}
+.count-btn:hover{border-color:var(--orange);background:var(--orange-pale);transform:translateY(-2px);}
+.count-btn.active{border-color:var(--orange);background:var(--orange-pale);box-shadow:0 0 0 3px rgba(234,88,12,0.12);}
+.count-number{font-size:24px;font-weight:800;color:var(--navy);font-family:'Fraunces',serif;}
+.count-label{font-size:11px;color:var(--text-soft);margin-top:3px;}
+.count-btn.active .count-number{color:var(--orange);}
+
+.freq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px;}
+.freq-btn{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 10px;cursor:pointer;background:var(--bg);text-align:center;transition:all 0.18s;}
+.freq-btn:hover{border-color:var(--orange);background:var(--orange-pale);}
+.freq-btn.active{border-color:var(--orange);background:var(--orange-pale);box-shadow:0 0 0 3px rgba(234,88,12,0.12);}
+.freq-label{font-size:12px;font-weight:800;color:var(--navy);}
+.freq-sub{font-size:10px;color:var(--text-soft);margin-top:3px;}
+.freq-btn.active .freq-label{color:var(--orange);}
+
+/* Series tone pills — orange active */
+.pill.active-orange{background:var(--orange);border-color:var(--orange);color:white;}
+
+/* Series output */
+.series-overview{background:linear-gradient(135deg,var(--orange-pale),var(--white));border:1.5px solid #fdba74;border-radius:var(--radius-sm);padding:18px;margin-bottom:20px;}
+.series-ov-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.series-ov-desc{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.series-arc{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;}
+.arc-chip{padding:4px 12px;border-radius:100px;background:var(--white);border:1px solid #fdba74;font-size:12px;font-weight:600;color:var(--orange);}
+
+.series-posts-grid{display:flex;flex-direction:column;gap:12px;}
+
+.series-post-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;transition:box-shadow 0.2s;}
+.series-post-card:hover{box-shadow:var(--shadow-md);}
+
+.series-post-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;background:var(--white);}
+.series-post-header:hover{background:var(--bg);}
+
+.day-badge{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#c2410c,var(--orange));color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(234,88,12,0.3);}
+.day-badge .day-num{font-size:14px;font-weight:800;font-family:'Fraunces',serif;line-height:1;}
+.day-badge .day-lbl{font-size:8px;font-weight:700;opacity:0.85;letter-spacing:0.08em;}
+
+.post-meta{flex:1;}
+.post-date-label{font-size:10px;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px;}
+.post-title{font-size:13px;font-weight:800;color:var(--navy);}
+.post-type-tag{font-size:10px;font-weight:700;color:var(--orange);background:var(--orange-pale);border-radius:100px;padding:2px 8px;margin-left:6px;}
+
+.post-toggle-icon{font-size:12px;color:var(--text-soft);transition:transform 0.2s;flex-shrink:0;}
+.series-post-card.open .post-toggle-icon{transform:rotate(180deg);}
+
+.series-post-body{display:none;padding:0 16px 16px;}
+.series-post-card.open .series-post-body{display:block;}
+
+.post-hook-block{background:var(--orange-pale);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:12px;}
+.post-hook-label{font-size:10px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;}
+.post-hook-text{font-size:13px;font-weight:700;color:var(--navy);font-style:italic;line-height:1.5;}
+
+.post-points-block{margin-bottom:12px;}
+.post-points-label{font-size:11px;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:7px;}
+.post-point{display:flex;gap:8px;margin-bottom:5px;font-size:13px;color:var(--text);line-height:1.55;}
+.point-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:6px;}
+
+.post-caption-block{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;}
+.post-caption-label{font-size:10px;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+.post-caption-text{font-size:13px;color:var(--text);line-height:1.75;white-space:pre-wrap;}
+
+.post-hashtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.post-hashtag{padding:3px 9px;border-radius:100px;background:var(--blue-pale);border:1px solid var(--border);font-size:11px;color:var(--blue);font-weight:700;}
+
+.post-actions{display:flex;gap:7px;flex-wrap:wrap;}
+.post-copy-btn{padding:7px 13px;border-radius:7px;border:1px solid var(--border);background:var(--white);color:var(--text-mid);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.post-copy-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-palest);}
+.post-use-caption-btn{padding:7px 13px;border-radius:7px;border:none;background:var(--orange);color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.post-use-caption-btn:hover{background:#c2410c;}
+
+/* Series summary bar */
+.series-summary-bar{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow-sm);}
+.summary-stat{text-align:center;}
+.summary-stat-num{font-size:20px;font-weight:800;color:var(--orange);font-family:'Fraunces',serif;}
+.summary-stat-lbl{font-size:10px;color:var(--text-soft);font-weight:600;}
+.summary-divider{width:1px;height:32px;background:var(--border);}
+.series-actions-bar{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* FOOTER */
+footer{text-align:center;margin-top:56px;font-size:12px;color:var(--text-soft);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;}
+footer .sep{color:var(--border);}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">FP</div>
+    <span class="nav-name">FIN<span>Presence</span></span>
+  </div>
+  <span class="nav-badge">✦ AI Career Suite</span>
+</nav>
+
+<div class="container">
+
+  <header>
+    <div class="header-eyebrow">
+      <div class="eyebrow-dot">✦</div>
+      <span class="eyebrow-text">CA · CMA · CS · ACCA · MBA Finance</span>
+    </div>
+    <h1>Your Complete<br><em>Finance Career Suite</em></h1>
+    <p class="subtitle">Write LinkedIn captions, plan content series, analyse your resume, and build a professional finance resume — all in one place.</p>
+    <div class="header-chips">
+      <div class="h-chip"><div class="dot dot-blue"></div>Caption Writer</div>
+      <div class="h-chip"><div class="dot dot-orange"></div>Series Planner</div>
+      <div class="h-chip"><div class="dot dot-violet"></div>Resume Analyser</div>
+      <div class="h-chip"><div class="dot dot-green"></div>Resume Builder</div>
+    </div>
+  </header>
+
+  <!-- MODE SWITCHER -->
+  <div class="mode-switcher">
+    <button class="mode-btn active-blue" id="mode-caption" onclick="switchMode('caption')"><span class="mode-icon">✍️</span> Caption Writer</button>
+    <button class="mode-btn" id="mode-series" onclick="switchMode('series')"><span class="mode-icon">📅</span> Series Planner</button>
+    <button class="mode-btn" id="mode-resume" onclick="switchMode('resume')"><span class="mode-icon">🔍</span> Resume Analyser</button>
+    <button class="mode-btn" id="mode-builder" onclick="switchMode('builder')"><span class="mode-icon">🏗️</span> Resume Builder</button>
+  </div>
+
+  <!-- ═══ CAPTION MODE ═══ -->
+  <div id="caption-mode">
+    <div class="card">
+      <div class="card-header"><div class="card-icon">🎯</div><div><div class="card-title">Step 1 — Qualification & Domain</div><div class="card-desc">Your finance qualification and career stage</div></div></div>
+      <div class="form-row">
+        <label>Qualification & Domain</label>
+        <div class="domain-grid" id="domain-group" style="grid-template-columns:repeat(3,1fr)">
+          <div class="domain-btn" data-val="ca_audit" onclick="selectDomain(this)"><span class="domain-icon">🔍</span><span class="domain-label">CA — Audit</span><span class="domain-sub">Statutory, Big 4, Internal</span></div>
+          <div class="domain-btn" data-val="ca_fpa" onclick="selectDomain(this)"><span class="domain-icon">📊</span><span class="domain-label">CA — FP&A</span><span class="domain-sub">Budgeting, EAC, Variance</span></div>
+          <div class="domain-btn" data-val="ca_tax" onclick="selectDomain(this)"><span class="domain-icon">📋</span><span class="domain-label">CA — Tax</span><span class="domain-sub">GST, Direct Tax, Advisory</span></div>
+          <div class="domain-btn" data-val="cma" onclick="selectDomain(this)"><span class="domain-icon">🏭</span><span class="domain-label">CMA</span><span class="domain-sub">Cost, Management Accounting</span></div>
+          <div class="domain-btn" data-val="cs" onclick="selectDomain(this)"><span class="domain-icon">⚖️</span><span class="domain-label">CS</span><span class="domain-sub">Compliance, Governance, SEBI</span></div>
+          <div class="domain-btn" data-val="acca" onclick="selectDomain(this)"><span class="domain-icon">🌐</span><span class="domain-label">ACCA</span><span class="domain-sub">Global Finance, IFRS, Big 4</span></div>
+          <div class="domain-btn" data-val="mba_finance" onclick="selectDomain(this)"><span class="domain-icon">🎓</span><span class="domain-label">MBA Finance</span><span class="domain-sub">Strategy, Corporate Finance</span></div>
+          <div class="domain-btn" data-val="pe" onclick="selectDomain(this)"><span class="domain-icon">💼</span><span class="domain-label">Private Equity</span><span class="domain-sub">LBO, Portfolio, Deal Flow</span></div>
+          <div class="domain-btn" data-val="ib" onclick="selectDomain(this)"><span class="domain-icon">🏦</span><span class="domain-label">Inv. Banking</span><span class="domain-sub">M&A, Capital Markets, DCM</span></div>
+        </div>
+      </div>
+      <div class="form-row" style="margin-top:20px">
+        <label>Career Stage</label>
+        <div class="exp-grid">
+          <div class="exp-card" onclick="selectExp('fresher',this)"><span class="exp-icon">🌱</span><div class="exp-label">Fresher / Student</div><div class="exp-desc">Articleship or newly qualified</div></div>
+          <div class="exp-card" onclick="selectExp('experienced',this)"><span class="exp-icon">📈</span><div class="exp-label">Experienced Pro</div><div class="exp-desc">Building authority & brand</div></div>
+          <div class="exp-card" onclick="selectExp('transition',this)"><span class="exp-icon">🔄</span><div class="exp-label">Changing Domain</div><div class="exp-desc">Pivoting across finance roles</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon">✍️</div><div><div class="card-title">Step 2 — Your Post</div><div class="card-desc">Choose post type and describe in plain words</div></div></div>
+      <div class="form-row">
+        <label>Post Type</label>
+        <div class="post-type-grid">
+          <div class="post-type-btn" onclick="selectPostType('insight',this)"><div class="pt-icon">💡</div><div><div class="pt-text">Professional Insight</div><div class="pt-sub">Share a lesson or observation</div></div></div>
+          <div class="post-type-btn" onclick="selectPostType('achievement',this)"><div class="pt-icon">🏆</div><div><div class="pt-text">Achievement</div><div class="pt-sub">Exam, promotion, project win</div></div></div>
+          <div class="post-type-btn" onclick="selectPostType('story',this)"><div class="pt-icon">📖</div><div><div class="pt-text">Personal Story</div><div class="pt-sub">A real work experience</div></div></div>
+          <div class="post-type-btn" onclick="selectPostType('opinion',this)"><div class="pt-icon">🎯</div><div><div class="pt-text">Hot Take</div><div class="pt-sub">Bold view on industry trends</div></div></div>
+          <div class="post-type-btn" onclick="selectPostType('job',this)"><div class="pt-icon">🚀</div><div><div class="pt-text">New Role</div><div class="pt-sub">Announcing a new position</div></div></div>
+          <div class="post-type-btn" onclick="selectPostType('learning',this)"><div class="pt-icon">🎓</div><div><div class="pt-text">Learning</div><div class="pt-sub">Course or certification</div></div></div>
+        </div>
+      </div>
+      <div class="form-row" style="margin-top:18px">
+        <label>Describe your idea <span class="opt">— write casually, we'll polish it</span></label>
+        <div class="info-banner"><span class="info-icon">💬</span><span>Write however you naturally would — casual, point form, even incomplete. The AI understands intent and crafts a polished LinkedIn caption from it.</span></div>
+        <textarea id="post-idea" placeholder="e.g. just cleared CA Final after 3 attempts. was really hard but never gave up. want to share what kept me going..." oninput="updateCharCount()"></textarea>
+        <div class="char-counter"><span id="char-count">0</span> characters</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon">👤</div><div><div class="card-title">Step 3 — Profile Context</div><div class="card-desc">More detail = more personalised output</div></div></div>
+      <div class="form-grid">
+        <div class="form-row"><label>Your Name <span class="opt">optional</span></label><input type="text" id="user-name" placeholder="e.g. Priya Sharma"></div>
+        <div class="form-row"><label>Years of Experience</label>
+          <select id="years-exp"><option value="">Select...</option><option value="student">Studying / Articleship</option><option value="0-1">0–1 year</option><option value="1-3">1–3 years</option><option value="3-6">3–6 years</option><option value="6-10">6–10 years</option><option value="10+">10+ years</option></select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>Current Role</label><input type="text" id="current-role" placeholder="e.g. FP&A Consultant, Audit Associate"></div>
+        <div class="form-row"><label>Firm / Industry</label><input type="text" id="firm-type" placeholder="e.g. Big 4, Consulting, NBFC"></div>
+      </div>
+      <div class="form-row"><label>Key Skills / Tools <span class="opt">optional</span></label><input type="text" id="skills" placeholder="e.g. SAP, Power BI, IFRS, EAC forecasting, LBO modelling"></div>
+      <div class="advanced-toggle" id="adv-toggle" onclick="toggleAdvanced()"><span class="arrow">▼</span> Advanced Options</div>
+      <div class="advanced-panel" id="adv-panel">
+        <div class="form-row"><label>Tone</label>
+          <div class="tone-wrap"><div class="tone-labels"><span class="tone-lbl">🤝 Humble</span><span class="tone-lbl">💪 Authoritative</span></div><input type="range" id="tone-slider" min="0" max="100" value="40" oninput="updateToneSlider(this)"></div>
+        </div>
+        <div class="form-row"><label>Length</label>
+          <div class="pill-group" id="length-group"><button class="pill active" data-val="short" onclick="selectPill('length-group',this,'length')">Short (3–5 lines)</button><button class="pill" data-val="medium" onclick="selectPill('length-group',this,'length')">Medium (8–12 lines)</button><button class="pill" data-val="long" onclick="selectPill('length-group',this,'length')">Long (storytelling)</button></div>
+        </div>
+        <div class="form-row"><label>Hashtags</label>
+          <div class="pill-group" id="hashtag-group"><button class="pill active" data-val="yes" onclick="selectPill('hashtag-group',this,'hashtags')">✓ Include hashtags</button><button class="pill" data-val="no" onclick="selectPill('hashtag-group',this,'hashtags')">No hashtags</button></div>
+        </div>
+        <div class="form-row"><label>Audience</label>
+          <div class="pill-group" id="audience-group"><button class="pill active" data-val="peers" onclick="selectPill('audience-group',this,'audience')">Finance Peers</button><button class="pill" data-val="recruiters" onclick="selectPill('audience-group',this,'audience')">Recruiters</button><button class="pill" data-val="clients" onclick="selectPill('audience-group',this,'audience')">Clients</button><button class="pill" data-val="general" onclick="selectPill('audience-group',this,'audience')">General</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-msg" id="error-msg"><span>⚠️</span><span id="error-text"></span></div>
+    <button class="btn-generate" id="gen-btn" onclick="generateCaption()">✦ &nbsp; Generate My LinkedIn Caption</button>
+
+    <div id="output-section">
+      <div class="divider"><span class="divider-text">Your Captions Are Ready</span></div>
+      <div class="card output-card">
+        <div class="card-header"><div class="card-icon">✅</div><div><div class="card-title">LinkedIn-Ready Captions</div><div class="card-desc">3 distinct versions — different hooks and angles</div></div></div>
+        <div class="caption-tabs">
+          <button class="caption-tab active" onclick="switchCaptionTab('v1',this)">Version 1</button>
+          <button class="caption-tab" onclick="switchCaptionTab('v2',this)">Version 2</button>
+          <button class="caption-tab" onclick="switchCaptionTab('v3',this)">Version 3</button>
+        </div>
+        <div class="caption-output" id="caption-v1"></div>
+        <div class="caption-output" id="caption-v2" style="display:none"></div>
+        <div class="caption-output" id="caption-v3" style="display:none"></div>
+        <div class="hashtag-preview" id="hashtag-preview"></div>
+        <div class="caption-actions">
+          <button class="btn-action primary" onclick="copyCaption()">📋 Copy</button>
+          <button class="btn-action" onclick="generateCaption()">↺ Regenerate</button>
+          <button class="btn-action" onclick="generateCaption('Make more formal, precise, authoritative.')">🎩 More Formal</button>
+          <button class="btn-action" onclick="generateCaption('Make more personal, warm, story-driven.')">💬 More Personal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SERIES PLANNER MODE ═══ -->
+  <div id="series-section">
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon orange">📅</div><div><div class="card-title">Content Series Planner</div><div class="card-desc">Plan a full multi-day LinkedIn series with hooks, captions, and posting schedule</div></div></div>
+
+      <div class="info-banner" style="background:var(--orange-pale);border-color:#fdba74;">
+        <span class="info-icon">💡</span>
+        <span>Describe your series topic in plain words — e.g. <em>"budgeting step by step for FP&A"</em> or <em>"10 things I learned in articleship"</em> or <em>"GST explained for beginners"</em>. The AI creates a full narrative arc with a unique caption for each day.</span>
+      </div>
+
+      <div class="form-row">
+        <label>Series Topic</label>
+        <textarea id="series-topic" placeholder="e.g. I want to write a series about budgeting step by step for FP&A professionals. Cover everything from setting assumptions to presenting to leadership..." style="min-height:80px" oninput="updateSeriesCharCount()"></textarea>
+        <div class="char-counter"><span id="series-char-count">0</span> characters</div>
+      </div>
+
+      <div class="form-row">
+        <label>Your Qualification & Domain</label>
+        <div class="domain-grid" id="series-domain-group" style="grid-template-columns:repeat(3,1fr)">
+          <div class="domain-btn" data-val="ca_fpa" onclick="selectSeriesDomain(this)"><span class="domain-icon">📊</span><span class="domain-label">CA — FP&A</span></div>
+          <div class="domain-btn" data-val="ca_audit" onclick="selectSeriesDomain(this)"><span class="domain-icon">🔍</span><span class="domain-label">CA — Audit</span></div>
+          <div class="domain-btn" data-val="ca_tax" onclick="selectSeriesDomain(this)"><span class="domain-icon">📋</span><span class="domain-label">CA — Tax</span></div>
+          <div class="domain-btn" data-val="cma" onclick="selectSeriesDomain(this)"><span class="domain-icon">🏭</span><span class="domain-label">CMA</span></div>
+          <div class="domain-btn" data-val="cs" onclick="selectSeriesDomain(this)"><span class="domain-icon">⚖️</span><span class="domain-label">CS</span></div>
+          <div class="domain-btn" data-val="acca" onclick="selectSeriesDomain(this)"><span class="domain-icon">🌐</span><span class="domain-label">ACCA</span></div>
+          <div class="domain-btn" data-val="mba_finance" onclick="selectSeriesDomain(this)"><span class="domain-icon">🎓</span><span class="domain-label">MBA Finance</span></div>
+          <div class="domain-btn" data-val="pe" onclick="selectSeriesDomain(this)"><span class="domain-icon">💼</span><span class="domain-label">Private Equity</span></div>
+          <div class="domain-btn" data-val="ib" onclick="selectSeriesDomain(this)"><span class="domain-icon">🏦</span><span class="domain-label">Inv. Banking</span></div>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top:4px">
+        <div class="form-row">
+          <label>Number of Posts</label>
+          <div class="series-count-grid">
+            <div class="count-btn" onclick="selectCount(5,this)"><div class="count-number">5</div><div class="count-label">posts</div></div>
+            <div class="count-btn active" onclick="selectCount(7,this)"><div class="count-number">7</div><div class="count-label">posts</div></div>
+            <div class="count-btn" onclick="selectCount(10,this)"><div class="count-number">10</div><div class="count-label">posts</div></div>
+            <div class="count-btn" onclick="selectCount('custom',this)"><div class="count-number" id="custom-count-display">✎</div><div class="count-label">custom</div></div>
+          </div>
+          <input type="number" id="custom-count-input" min="3" max="30" placeholder="Enter number (3–30)" style="display:none;margin-top:8px">
+        </div>
+        <div class="form-row">
+          <label>Posting Frequency</label>
+          <div class="freq-grid">
+            <div class="freq-btn active" onclick="selectFreq('daily',this)"><div class="freq-label">Daily</div><div class="freq-sub">Every day</div></div>
+            <div class="freq-btn" onclick="selectFreq('alternate',this)"><div class="freq-label">Every 2 Days</div><div class="freq-sub">Mon, Wed, Fri...</div></div>
+            <div class="freq-btn" onclick="selectFreq('thrice',this)"><div class="freq-label">3× / Week</div><div class="freq-sub">Mon, Wed, Fri</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Series Start Date <span class="opt">optional</span></label>
+        <input type="text" id="series-start-date" placeholder="e.g. Monday 12 May 2025 — or leave blank for Day 1, Day 2...">
+      </div>
+
+      <div class="form-row">
+        <label>Tone & Style</label>
+        <div class="pill-group" id="series-tone-group">
+          <button class="pill active-orange" data-val="educational" onclick="selectSeriesPill('series-tone-group',this)">📚 Educational</button>
+          <button class="pill" data-val="storytelling" onclick="selectSeriesPill('series-tone-group',this)">📖 Storytelling</button>
+          <button class="pill" data-val="opinion" onclick="selectSeriesPill('series-tone-group',this)">🎯 Opinion-led</button>
+          <button class="pill" data-val="practical" onclick="selectSeriesPill('series-tone-group',this)">🔧 Practical Tips</button>
+          <button class="pill" data-val="motivational" onclick="selectSeriesPill('series-tone-group',this)">🔥 Motivational</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Your Name / Handle <span class="opt">optional — for personalised captions</span></label>
+        <input type="text" id="series-author-name" placeholder="e.g. Priya Sharma, CA">
+      </div>
+    </div>
+
+    <div class="error-msg" id="series-error-msg"><span>⚠️</span><span id="series-error-text"></span></div>
+    <button class="btn-generate orange-btn" id="series-btn" onclick="generateSeries()">📅 &nbsp; Generate My Content Series</button>
+
+    <!-- Series Output -->
+    <div id="series-output">
+      <div class="divider"><span class="divider-text">Your Content Series</span></div>
+
+      <div class="series-summary-bar" id="series-summary-bar"></div>
+      <div class="series-overview" id="series-overview-block"></div>
+      <div class="series-posts-grid" id="series-posts-container"></div>
+
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn-action orange-action" onclick="copyAllCaptions()">📋 Copy All Captions</button>
+        <button class="btn-action" onclick="generateSeries()">↺ Regenerate Series</button>
+        <button class="btn-action" onclick="switchMode('caption')">✍️ Write Single Caption</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESUME ANALYSER MODE ═══ -->
+  <div id="resume-mode" style="display:none">
+    <div class="card">
+      <div class="card-header"><div class="card-icon violet">📄</div><div><div class="card-title">Upload Your Resume</div><div class="card-desc">AI reads your experience and generates personalised insights, post ideas & improvements</div></div></div>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt" onchange="handleFileSelect(this,'analyser')">
+        <span class="upload-icon">📋</span>
+        <div class="upload-title">Drop your resume here or click to browse</div>
+        <div class="upload-sub">Analyses your experience, skills & achievements to generate personalised LinkedIn post ideas and career recommendations.</div>
+        <div class="upload-formats">PDF · DOCX · TXT supported</div>
+      </div>
+      <div class="file-info" id="file-info" style="display:none">
+        <span class="file-icon">📄</span>
+        <div><div class="file-name" id="file-name-display">—</div><div class="file-size" id="file-size-display">—</div></div>
+        <span class="file-remove" onclick="removeFile('analyser')">✕</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon violet">🎯</div><div><div class="card-title">What's your goal right now?</div><div class="card-desc">Helps the AI focus on what matters most to you</div></div></div>
+      <div class="form-row"><label>Current Goal</label>
+        <div class="pill-group" id="goal-group">
+          <button class="pill active" data-val="linkedin" onclick="selectPill('goal-group',this,'resumeGoal')">🚀 Build LinkedIn Presence</button>
+          <button class="pill" data-val="job" onclick="selectPill('goal-group',this,'resumeGoal')">💼 Get a New Job</button>
+          <button class="pill" data-val="promotion" onclick="selectPill('goal-group',this,'resumeGoal')">📈 Get Promoted</button>
+          <button class="pill" data-val="transition" onclick="selectPill('goal-group',this,'resumeGoal')">🔄 Change Domain</button>
+          <button class="pill" data-val="authority" onclick="selectPill('goal-group',this,'resumeGoal')">🏆 Thought Leadership</button>
+        </div>
+      </div>
+      <div class="form-row"><label>Target Domain <span class="opt">optional</span></label>
+        <select id="resume-target-domain">
+          <option value="">Same as current / Not sure</option>
+          <optgroup label="Indian Qualifications"><option value="ca_audit">CA — Audit & Assurance</option><option value="ca_fpa">CA — FP&A / Financial Control</option><option value="ca_tax">CA — Taxation & Advisory</option><option value="cma">CMA — Cost & Management Accounting</option><option value="cs">CS — Compliance & Governance</option></optgroup>
+          <optgroup label="Global Qualifications"><option value="acca">ACCA — Global Finance & IFRS</option><option value="mba_finance">MBA Finance — Corporate Finance & Strategy</option></optgroup>
+          <optgroup label="Finance Domains"><option value="pe">Private Equity</option><option value="ib">Investment Banking</option><option value="consulting">Finance Consulting</option><option value="cfo">CFO / Finance Leadership</option></optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="error-msg" id="resume-error-msg"><span>⚠️</span><span id="resume-error-text"></span></div>
+    <button class="btn-generate violet-btn" id="resume-btn" onclick="analyseResume()">✦ &nbsp; Analyse My Resume</button>
+    <div id="resume-output">
+      <div class="divider"><span class="divider-text">Resume Intelligence Report</span></div>
+      <div class="card" style="border:1.5px solid #c4b5fd">
+        <div class="card-header"><div class="card-icon violet">🧠</div><div><div class="card-title">Your Finance Profile Analysis</div><div class="card-desc">Personalised insights based on your resume</div></div></div>
+        <div class="analysis-tabs"><button class="analysis-tab active" onclick="switchAnalysisTab('overview',this)">📊 Overview</button><button class="analysis-tab" onclick="switchAnalysisTab('posts',this)">💡 Post Ideas</button><button class="analysis-tab" onclick="switchAnalysisTab('resume-tips',this)">📝 Resume Tips</button><button class="analysis-tab" onclick="switchAnalysisTab('linkedin-tips',this)">🔗 LinkedIn Tips</button></div>
+        <div class="analysis-panel active" id="panel-overview"><div class="resume-stream" id="stream-overview"></div></div>
+        <div class="analysis-panel" id="panel-posts"><div class="resume-stream" id="stream-posts"></div></div>
+        <div class="analysis-panel" id="panel-resume-tips"><div class="resume-stream" id="stream-resume-tips"></div></div>
+        <div class="analysis-panel" id="panel-linkedin-tips"><div class="resume-stream" id="stream-linkedin-tips"></div></div>
+        <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-action violet-action" onclick="switchMode('caption')">✍️ Write a Caption</button>
+          <button class="btn-action" style="border-color:#6ee7b7;color:var(--green)" onclick="importResumeToBuilder()">🏗️ Improve in Builder</button>
+          <button class="btn-action" onclick="analyseResume()">↺ Re-analyse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESUME BUILDER MODE ═══ -->
+  <div id="builder-section" style="display:none">
+    <div class="card" style="background:linear-gradient(135deg,var(--blue-palest),white);border:1.5px solid var(--blue-light);">
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <div style="font-size:34px">🏗️</div>
+        <div>
+          <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:5px">Build a Professional Finance Resume</div>
+          <div style="font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:12px">For CA, CMA, CS, ACCA and MBA Finance professionals. Fill in each section — the AI polishes every bullet point into strong, quantified, domain-specific language.</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <div class="h-chip"><div class="dot dot-green"></div>AI rewrites bullets</div>
+            <div class="h-chip"><div class="dot dot-blue"></div>Finance-specific language</div>
+            <div class="h-chip"><div class="dot dot-violet"></div>ATS-optimised</div>
+            <div class="h-chip" style="cursor:pointer;border-color:var(--blue-light)" onclick="importResumeToBuilder()">📥 Import from Analyser</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stepper" id="stepper">
+      <div class="step-item active" onclick="gotoStep(0)"><div class="step-circle">1</div><div class="step-lbl">Personal</div></div>
+      <div class="step-item" onclick="gotoStep(1)"><div class="step-circle">2</div><div class="step-lbl">Summary</div></div>
+      <div class="step-item" onclick="gotoStep(2)"><div class="step-circle">3</div><div class="step-lbl">Experience</div></div>
+      <div class="step-item" onclick="gotoStep(3)"><div class="step-circle">4</div><div class="step-lbl">Education</div></div>
+      <div class="step-item" onclick="gotoStep(4)"><div class="step-circle">5</div><div class="step-lbl">Skills</div></div>
+      <div class="step-item" onclick="gotoStep(5)"><div class="step-circle">6</div><div class="step-lbl">Preview</div></div>
+    </div>
+    <!-- Step 1 -->
+    <div class="builder-panel active card" id="bpanel-0">
+      <div class="card-header"><div class="card-icon green">👤</div><div><div class="card-title">Personal Information</div><div class="card-desc">Contact details and professional identity</div></div></div>
+      <div class="form-grid">
+        <div class="form-row"><label>Full Name</label><input type="text" id="rb-name" placeholder="e.g. Priya Sharma"></div>
+        <div class="form-row"><label>Professional Title</label><input type="text" id="rb-title" placeholder="e.g. Chartered Accountant | FP&A Consultant"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>Email Address</label><input type="email" id="rb-email" placeholder="priya@email.com"></div>
+        <div class="form-row"><label>Phone</label><input type="text" id="rb-phone" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label>Location</label><input type="text" id="rb-location" placeholder="e.g. Mumbai, India"></div>
+        <div class="form-row"><label>LinkedIn URL <span class="opt">optional</span></label><input type="text" id="rb-linkedin" placeholder="linkedin.com/in/priyasharma"></div>
+      </div>
+      <div class="form-row"><label>Qualification & Domain</label>
+        <div class="domain-grid" id="rb-domain-group" style="grid-template-columns:repeat(3,1fr)">
+          <div class="domain-btn" data-val="ca_audit" onclick="selectRbDomain(this)"><span class="domain-icon">🔍</span><span class="domain-label">CA — Audit</span></div>
+          <div class="domain-btn" data-val="ca_fpa" onclick="selectRbDomain(this)"><span class="domain-icon">📊</span><span class="domain-label">CA — FP&A</span></div>
+          <div class="domain-btn" data-val="ca_tax" onclick="selectRbDomain(this)"><span class="domain-icon">📋</span><span class="domain-label">CA — Tax</span></div>
+          <div class="domain-btn" data-val="cma" onclick="selectRbDomain(this)"><span class="domain-icon">🏭</span><span class="domain-label">CMA</span></div>
+          <div class="domain-btn" data-val="cs" onclick="selectRbDomain(this)"><span class="domain-icon">⚖️</span><span class="domain-label">CS</span></div>
+          <div class="domain-btn" data-val="acca" onclick="selectRbDomain(this)"><span class="domain-icon">🌐</span><span class="domain-label">ACCA</span></div>
+          <div class="domain-btn" data-val="mba_finance" onclick="selectRbDomain(this)"><span class="domain-icon">🎓</span><span class="domain-label">MBA Finance</span></div>
+          <div class="domain-btn" data-val="pe" onclick="selectRbDomain(this)"><span class="domain-icon">💼</span><span class="domain-label">Private Equity</span></div>
+          <div class="domain-btn" data-val="ib" onclick="selectRbDomain(this)"><span class="domain-icon">🏦</span><span class="domain-label">Inv. Banking</span></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn-action primary" onclick="nextStep()">Next: Summary →</button></div>
+    </div>
+    <!-- Step 2 -->
+    <div class="builder-panel card" id="bpanel-1">
+      <div class="card-header"><div class="card-icon green">📝</div><div><div class="card-title">Professional Summary</div><div class="card-desc">A 3–4 line snapshot of who you are</div></div></div>
+      <div class="info-banner"><span class="info-icon">💡</span><span>Write a rough description — your years of experience, key strengths, and what you're looking for. The AI transforms it into a polished professional summary.</span></div>
+      <div class="form-row"><label>Your rough summary</label><textarea id="rb-summary-raw" placeholder="e.g. CA with 6 years in FP&A. Big 4 background then consulting. good at budgeting, variance analysis, SAP. looking for senior roles..." style="min-height:76px"></textarea></div>
+      <button class="btn-generate green-btn" id="summary-ai-btn" onclick="polishSummary()" style="margin-top:4px">✦ &nbsp; Polish with AI</button>
+      <div id="summary-ai-result" style="margin-top:14px;display:none">
+        <div class="rb-ai-card"><div class="rb-ai-label">✦ AI-Polished Summary</div><div class="rb-ai-output" id="summary-output"></div></div>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn-action green" onclick="acceptSummary()">✓ Use This</button><button class="btn-action" onclick="polishSummary()">↺ Retry</button></div>
+      </div>
+      <div class="form-row" style="margin-top:14px"><label>Final Summary <span class="opt">edit as needed</span></label><textarea id="rb-summary-final" placeholder="Your polished summary will appear here..." style="min-height:88px"></textarea></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px"><button class="btn-action" onclick="prevStep()">← Back</button><button class="btn-action primary" onclick="nextStep()">Next: Experience →</button></div>
+    </div>
+    <!-- Step 3 -->
+    <div class="builder-panel card" id="bpanel-2">
+      <div class="card-header"><div class="card-icon green">💼</div><div><div class="card-title">Work Experience</div><div class="card-desc">Add roles — AI polishes each bullet point individually</div></div></div>
+      <div id="exp-entries"></div>
+      <button class="add-btn" onclick="addExpEntry()">+ Add Work Experience</button>
+      <div style="display:flex;justify-content:space-between;margin-top:16px"><button class="btn-action" onclick="prevStep()">← Back</button><button class="btn-action primary" onclick="nextStep()">Next: Education →</button></div>
+    </div>
+    <!-- Step 4 -->
+    <div class="builder-panel card" id="bpanel-3">
+      <div class="card-header"><div class="card-icon green">🎓</div><div><div class="card-title">Education & Certifications</div><div class="card-desc">CA/CMA/CS/ACCA, MBA, degrees, and professional qualifications</div></div></div>
+      <div id="edu-entries"></div>
+      <button class="add-btn" onclick="addEduEntry()">+ Add Education / Certification</button>
+      <div style="display:flex;justify-content:space-between;margin-top:16px"><button class="btn-action" onclick="prevStep()">← Back</button><button class="btn-action primary" onclick="nextStep()">Next: Skills →</button></div>
+    </div>
+    <!-- Step 5 -->
+    <div class="builder-panel card" id="bpanel-4">
+      <div class="card-header"><div class="card-icon green">⚡</div><div><div class="card-title">Skills & Competencies</div></div></div>
+      <div class="form-row"><label>Technical Skills / Tools</label><input type="text" id="rb-tech-skills" placeholder="e.g. SAP FI, Power BI, Excel (Advanced), Tally, Alteryx, Bloomberg, SQL"></div>
+      <div class="form-row"><label>Finance / Domain Skills</label><input type="text" id="rb-finance-skills" placeholder="e.g. IFRS, Ind AS, Cost Audit, Secretarial Audit, SEBI Compliance, GST, LBO, DCF, EAC Forecasting"></div>
+      <div class="form-row"><label>Soft Skills</label><input type="text" id="rb-soft-skills" placeholder="e.g. Stakeholder Management, Cross-functional Collaboration, Executive Reporting"></div>
+      <div class="form-row"><label>Languages <span class="opt">optional</span></label><input type="text" id="rb-languages" placeholder="e.g. English (Fluent), Hindi (Native), Tamil (Native)"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px"><button class="btn-action" onclick="prevStep()">← Back</button><button class="btn-action primary" onclick="buildAndPreview()">🏗️ Build Resume Preview →</button></div>
+    </div>
+    <!-- Step 6 -->
+    <div class="builder-panel" id="bpanel-5">
+      <div id="resume-preview-section">
+        <div class="divider"><span class="divider-text">Your Resume Preview</span></div>
+        <div class="resume-preview" id="resume-preview-content"></div>
+        <div class="preview-actions"><button class="btn-action" onclick="prevStep()">← Edit</button><button class="btn-action" onclick="copyResumeText()">📋 Copy as Text</button><button class="btn-action primary" onclick="printResume()">🖨️ Print / Save as PDF</button></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>FINPresence</span><span class="sep">·</span>
+  <span>CA · CMA · CS · ACCA · MBA Finance</span><span class="sep">·</span>
+  <span>Powered by Claude AI</span>
+</footer>
+
+<script>
+// ─── STATE ───
+const state={
+  domain:null,experience:null,postType:null,
+  length:'short',hashtags:'yes',audience:'peers',toneValue:40,
+  currentTab:'v1',captions:{v1:'',v2:'',v3:''},
+  resumeText:'',resumeFileType:null,resumeGoal:'linkedin',
+  rbDomain:null,analysedResume:null,
+  seriesDomain:null,seriesCount:7,seriesFreq:'daily',seriesTone:'educational',
+  seriesData:null
+};
+let currentStep=0;
+
+// ─── API CALL (fixed with proper headers + error handling) ───
+async function callClaude(system,userContent,maxTokens=1000){
+  try{
+    const body={
+      model:'claude-sonnet-4-20250514',
+      max_tokens:maxTokens,
+      system,
+      messages:[{role:'user',content:typeof userContent==='string'?userContent:userContent}]
+    };
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'anthropic-dangerous-direct-browser-ipc':'true'
+      },
+      body:JSON.stringify(body)
+    });
+    if(!r.ok){
+      const errBody=await r.json().catch(()=>({}));
+      throw new Error(errBody?.error?.message||`HTTP ${r.status}`);
+    }
+    return await r.json();
+  }catch(e){
+    console.error('API error:',e);
+    throw e;
+  }
+}
+
+// ─── MODE SWITCH ───
+function switchMode(mode){
+  ['caption','series','resume','builder'].forEach(m=>{
+    const el=document.getElementById(m==='caption'?'caption-mode':m==='series'?'series-section':m==='resume'?'resume-mode':'builder-section');
+    if(el) el.style.display=m===mode?'block':'none';
+    const btn=document.getElementById('mode-'+m);
+    if(btn) btn.className='mode-btn'+(m===mode?` active-${m==='caption'?'blue':m==='series'?'orange':m==='resume'?'violet':'green'}`:'');
+  });
+}
+
+// ─── SELECTORS ───
+function selectDomain(el){document.querySelectorAll('#domain-group .domain-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');state.domain=el.dataset.val;}
+function selectSeriesDomain(el){document.querySelectorAll('#series-domain-group .domain-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');state.seriesDomain=el.dataset.val;}
+function selectRbDomain(el){document.querySelectorAll('#rb-domain-group .domain-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');state.rbDomain=el.dataset.val;}
+function selectExp(val,el){document.querySelectorAll('.exp-card').forEach(c=>c.classList.remove('active'));el.classList.add('active');state.experience=val;}
+function selectPostType(val,el){document.querySelectorAll('.post-type-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');state.postType=val;}
+
+function selectPill(gid,el,stateKey){
+  document.querySelectorAll(`#${gid} .pill`).forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  if(stateKey) state[stateKey]=el.dataset.val;
+}
+
+function selectSeriesPill(gid,el){
+  document.querySelectorAll(`#${gid} .pill`).forEach(p=>{p.classList.remove('active');p.classList.remove('active-orange');});
+  el.classList.add('active-orange');
+  state.seriesTone=el.dataset.val;
+}
+
+function selectCount(n,el){
+  document.querySelectorAll('.count-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  if(n==='custom'){
+    document.getElementById('custom-count-input').style.display='block';
+    document.getElementById('custom-count-display').textContent='✎';
+    state.seriesCount=null;
+  } else {
+    document.getElementById('custom-count-input').style.display='none';
+    state.seriesCount=n;
+  }
+}
+
+function selectFreq(val,el){
+  document.querySelectorAll('.freq-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  state.seriesFreq=val;
+}
+
+function updateCharCount(){document.getElementById('char-count').textContent=document.getElementById('post-idea').value.length;}
+function updateSeriesCharCount(){document.getElementById('series-char-count').textContent=document.getElementById('series-topic').value.length;}
+function updateToneSlider(el){state.toneValue=parseInt(el.value);const p=state.toneValue+'%';el.style.background=`linear-gradient(to right,var(--blue) 0%,var(--blue) ${p},var(--border) ${p},var(--border) 100%)`;}
+function toggleAdvanced(){document.getElementById('adv-toggle').classList.toggle('open');document.getElementById('adv-panel').classList.toggle('open');}
+function switchCaptionTab(tab,el){document.querySelectorAll('.caption-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.caption-output').forEach(o=>o.style.display='none');document.getElementById('caption-'+tab).style.display='block';state.currentTab=tab;}
+function switchAnalysisTab(tab,el){document.querySelectorAll('.analysis-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.analysis-panel').forEach(p=>p.classList.remove('active'));document.getElementById('panel-'+tab).classList.add('active');}
+function copyCaption(){const t=state.captions[state.currentTab];if(!t)return;navigator.clipboard.writeText(t).then(()=>{const b=document.querySelector('.caption-actions .primary');const o=b.innerHTML;b.innerHTML='✓ Copied!';setTimeout(()=>b.innerHTML=o,2000);});}
+
+// ─── LABELS ───
+const domainLabels={
+  ca_audit:'Chartered Accountant (CA) — Audit & Assurance',ca_fpa:'Chartered Accountant (CA) — FP&A & Financial Control',
+  ca_tax:'Chartered Accountant (CA) — Taxation & Advisory',cma:'Cost & Management Accountant (CMA)',
+  cs:'Company Secretary (CS) — Compliance & Governance',acca:'ACCA — Global Finance & IFRS',
+  mba_finance:'MBA Finance — Corporate Finance & Strategy',pe:'Private Equity',ib:'Investment Banking',
+  tax:'Taxation',general:'Chartered Accountant (CA)'
+};
+const expLabels={fresher:'a fresher/student entering the field',experienced:'an experienced professional',transition:'a professional transitioning between domains'};
+const postTypeLabels={insight:'professional insight',achievement:'achievement/milestone',story:'personal career story',opinion:'bold opinion/hot take',job:'new job announcement',learning:'learning/certification'};
+const goalLabels={linkedin:'build a strong LinkedIn personal brand',job:'land a new finance job',promotion:'get promoted',transition:'transition into a new domain',authority:'become a thought leader'};
+
+// ─── ERROR ───
+function showError(msg,pre=''){
+  const eid=(pre?pre+'-':'')+'error-msg';
+  const tid=(pre?pre+'-':'')+'error-text';
+  const el=document.getElementById(eid);
+  const tel=document.getElementById(tid);
+  if(!el||!tel)return;
+  tel.textContent=msg;
+  el.classList.add('visible');
+  setTimeout(()=>el.classList.remove('visible'),6000);
+}
+
+// ─── CAPTION GENERATION ───
+async function generateCaption(extra=null){
+  if(!state.domain){showError('Please select your qualification & domain.');return;}
+  if(!state.experience){showError('Please select your career stage.');return;}
+  if(!state.postType){showError('Please choose a post type.');return;}
+  const idea=document.getElementById('post-idea').value.trim();
+  if(!idea){showError('Please describe what you want to post about.');return;}
+
+  const btn=document.getElementById('gen-btn');
+  btn.disabled=true;btn.innerHTML='<div class="loading-spinner"></div> Crafting captions...';
+  document.getElementById('output-section').classList.add('visible');
+  ['v1','v2','v3'].forEach(v=>{const el=document.getElementById('caption-'+v);el.textContent='';el.classList.add('streaming');});
+  document.getElementById('hashtag-preview').innerHTML='';
+
+  const tone=state.toneValue<35?'warm and humble':state.toneValue<65?'balanced and professional':'authoritative and bold';
+  const len=state.length==='short'?'3-5 lines':state.length==='medium'?'8-12 lines':'15+ lines storytelling';
+  const htag=state.hashtags==='yes'?'Include 5-8 relevant finance hashtags at end.':'NO hashtags.';
+  const aud={peers:'finance peers',recruiters:'recruiters',clients:'clients',general:'general LinkedIn'}[state.audience];
+
+  const system=`You are an expert LinkedIn ghostwriter for finance professionals — CA, CMA, CS, ACCA, MBA Finance, FP&A, IB, PE professionals. Write 3 DISTINCT LinkedIn captions for a ${domainLabels[state.domain]||'Finance'} professional who is ${expLabels[state.experience]||'experienced'}. Rules: genuinely different hooks/angles/structures; tone: ${tone}; length: ${len}; audience: ${aud}; post type: ${postTypeLabels[state.postType]}; use domain-specific language (CMA: cost variance, standard costing; CS: SEBI, board compliance; ACCA: IFRS, global standards; MBA Finance: capital allocation, corporate strategy); never start with "excited to share" or "thrilled"; hook-first scroll-stopping first line; end with engagement CTA; ${htag}. Return ONLY valid JSON no markdown: {"captions":[{"version":1,"text":"..."},{"version":2,"text":"..."},{"version":3,"text":"..."}],"hashtags":["#tag"]}`;
+
+  const name=document.getElementById('user-name').value.trim();
+  const role=document.getElementById('current-role').value.trim();
+  const firm=document.getElementById('firm-type').value.trim();
+  const yrs=document.getElementById('years-exp').value;
+  const skills=document.getElementById('skills').value.trim();
+  let user=`Name:${name||'N/A'}\nRole:${role||'N/A'}\nFirm:${firm||'N/A'}\nExperience:${yrs||'N/A'}\nSkills:${skills||'N/A'}\nPost Idea:"${idea}"`;
+  if(extra) user+=`\nAdditional instruction: ${extra}`;
+
+  try{
+    const data=await callClaude(system,user);
+    if(data.error){showError('API error: '+(data.error.message||'Unknown'));return;}
+    const raw=data.content.map(b=>b.text||'').join('');
+    let parsed;
+    try{parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());}
+    catch{document.getElementById('caption-v1').textContent=raw;['v2','v3'].forEach(v=>document.getElementById('caption-'+v).textContent='—');return;}
+    ['v1','v2','v3'].forEach((k,i)=>{
+      if(!parsed.captions?.[i])return;
+      state.captions[k]=parsed.captions[i].text;
+      const el=document.getElementById('caption-'+k);
+      el.textContent=parsed.captions[i].text;
+      el.classList.remove('streaming');
+    });
+    if(state.hashtags==='yes'&&parsed.hashtags?.length){
+      const prev=document.getElementById('hashtag-preview');
+      parsed.hashtags.forEach(t=>{const p=document.createElement('span');p.className='hashtag-pill';p.textContent=t;prev.appendChild(p);});
+    }
+    document.getElementById('output-section').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    showError('Error: '+(e.message||'Please try again. Check your connection.'));
+    console.error('Caption error:',e);
+  }finally{
+    btn.disabled=false;btn.innerHTML='✦ &nbsp; Generate My LinkedIn Caption';
+    ['v1','v2','v3'].forEach(v=>document.getElementById('caption-'+v).classList.remove('streaming'));
+  }
+}
+
+// ─── SERIES PLANNER ───
+function getSeriesDateLabel(index,startDate,freq){
+  if(!startDate) return `Day ${index+1}`;
+  try{
+    const base=new Date(startDate);
+    if(isNaN(base.getTime())) return `Day ${index+1}`;
+    let daysToAdd=0;
+    if(freq==='daily') daysToAdd=index;
+    else if(freq==='alternate') daysToAdd=index*2;
+    else if(freq==='thrice'){const weeks=Math.floor(index/3);const rem=index%3;daysToAdd=weeks*7+[0,2,4][rem];}
+    const d=new Date(base);d.setDate(d.getDate()+daysToAdd);
+    return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  }catch{return `Day ${index+1}`;}
+}
+
+async function generateSeries(){
+  const topic=document.getElementById('series-topic').value.trim();
+  if(!topic){showError('Please describe your series topic.','series');return;}
+  if(!state.seriesDomain){showError('Please select your qualification & domain.','series');return;}
+
+  let count=state.seriesCount;
+  if(!count){
+    count=parseInt(document.getElementById('custom-count-input').value);
+    if(!count||count<3||count>30){showError('Please enter a number between 3 and 30.','series');return;}
+  }
+
+  const btn=document.getElementById('series-btn');
+  btn.disabled=true;btn.innerHTML='<div class="loading-spinner"></div> Planning your series...';
+  document.getElementById('series-output').classList.add('visible');
+  document.getElementById('series-posts-container').innerHTML=`<div style="text-align:center;padding:40px;color:var(--text-soft);font-size:14px"><div class="loading-spinner" style="margin:0 auto 12px;border-top-color:var(--orange)"></div>Generating ${count} posts — this takes a moment...</div>`;
+  document.getElementById('series-overview-block').innerHTML='';
+  document.getElementById('series-summary-bar').innerHTML='';
+
+  const domain=domainLabels[state.seriesDomain]||'Finance';
+  const author=document.getElementById('series-author-name').value.trim();
+  const startDate=document.getElementById('series-start-date').value.trim();
+  const freqLabel={daily:'daily',alternate:'every 2 days',thrice:'3 times per week'}[state.seriesFreq];
+  const toneDesc={educational:'educational and informative, teaching step by step',storytelling:'narrative and story-driven, first-person experiences',opinion:'bold opinion-led, sharing strong professional views',practical:'practical and actionable, immediate takeaways',motivational:'motivational and inspiring, career growth focused'}[state.seriesTone];
+
+  const system=`You are an expert LinkedIn content strategist and ghostwriter specialising in finance professionals — CA, CMA, CS, ACCA, MBA Finance. Create a complete ${count}-post LinkedIn content series. Return ONLY valid JSON no markdown:
+{
+  "series_title": "compelling series title",
+  "series_description": "2-3 sentence description of the series narrative arc",
+  "arc_phases": ["Phase 1 name", "Phase 2 name", "Phase 3 name"],
+  "posts": [
+    {
+      "day": 1,
+      "post_title": "clear post title",
+      "post_type": "Insight|Story|Opinion|Tips|Question|Recap",
+      "hook": "scroll-stopping first line — max 15 words",
+      "key_points": ["point 1", "point 2", "point 3"],
+      "caption": "full LinkedIn caption with all formatting, emojis where appropriate, and a CTA at the end",
+      "hashtags": ["#hashtag1", "#hashtag2", "#hashtag3", "#hashtag4", "#hashtag5"],
+      "posting_tip": "brief tip about best time or format for this post"
+    }
+  ]
+}
+
+Rules:
+- Each post must feel DISTINCT — different structure, different hook style, different angle
+- Build a clear narrative arc across all ${count} posts — each post should reference or build on the series theme
+- Use domain-specific language for ${domain}
+- Tone: ${toneDesc}
+- Never start any caption with "I am excited" or "Thrilled"
+- Every caption should have a hook-first structure (first line stops the scroll)
+- Post types should vary across the series — don't repeat same type consecutively
+- Include a series number indicator in each caption e.g. "Post 1/${count} |" or "Day 1 of ${count}:"
+- Make the series genuinely educational and valuable for ${domain} professionals
+- Captions should be medium length (8-12 lines) for maximum engagement`;
+
+  const user=`Series Topic: ${topic}\nDomain: ${domain}\nProfessional: ${author||'Finance professional'}\nNumber of posts: ${count}\nPosting frequency: ${freqLabel}\nTone: ${state.seriesTone}`;
+
+  try{
+    const data=await callClaude(system,user,1000);
+    if(data.error){showError('API error: '+(data.error.message||'Unknown'),'series');return;}
+    const raw=data.content.map(b=>b.text||'').join('');
+    let parsed;
+    try{parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());}
+    catch(e){
+      document.getElementById('series-posts-container').innerHTML=`<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:20px;font-size:14px;white-space:pre-wrap">${raw}</div>`;
+      return;
+    }
+    state.seriesData=parsed;
+    renderSeries(parsed,count,startDate);
+  }catch(e){
+    showError('Error: '+(e.message||'Please try again.'),'series');
+    console.error('Series error:',e);
+    document.getElementById('series-posts-container').innerHTML='';
+  }finally{
+    btn.disabled=false;btn.innerHTML='📅 &nbsp; Generate My Content Series';
+  }
+}
+
+function renderSeries(data,count,startDate){
+  // Summary bar
+  document.getElementById('series-summary-bar').innerHTML=`
+    <div class="summary-stat"><div class="summary-stat-num">${(data.posts||[]).length}</div><div class="summary-stat-lbl">Posts</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><div class="summary-stat-num">${state.seriesFreq==='daily'?'Daily':state.seriesFreq==='alternate'?'Every 2d':'3×/wk'}</div><div class="summary-stat-lbl">Frequency</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><div class="summary-stat-num" style="font-size:13px">${domainLabels[state.seriesDomain]?.split('—')[0]?.trim()||'Finance'}</div><div class="summary-stat-lbl">Domain</div></div>
+    <div class="series-actions-bar">
+      <button class="btn-action orange-action" onclick="copyAllCaptions()">📋 Copy All</button>
+      <button class="btn-action" onclick="generateSeries()">↺ Redo</button>
+    </div>`;
+
+  // Overview
+  document.getElementById('series-overview-block').innerHTML=`
+    <div class="series-ov-title">📚 ${data.series_title||'Your Content Series'}</div>
+    <div class="series-ov-desc">${data.series_description||''}</div>
+    ${data.arc_phases?.length?`<div class="series-arc">${data.arc_phases.map(p=>`<span class="arc-chip">${p}</span>`).join('')}</div>`:''}`;
+
+  // Posts
+  const container=document.getElementById('series-posts-container');
+  container.innerHTML='';
+  (data.posts||[]).forEach((post,i)=>{
+    const dateLabel=getSeriesDateLabel(i,startDate,state.seriesFreq);
+    const card=document.createElement('div');
+    card.className='series-post-card';
+    card.id='spost-'+i;
+    card.innerHTML=`
+      <div class="series-post-header" onclick="toggleSeriesPost(${i})">
+        <div class="day-badge"><div class="day-num">${post.day||i+1}</div><div class="day-lbl">DAY</div></div>
+        <div class="post-meta">
+          <div class="post-date-label">${dateLabel}</div>
+          <div class="post-title">${post.post_title||''}<span class="post-type-tag">${post.post_type||''}</span></div>
+        </div>
+        <span class="post-toggle-icon">▼</span>
+      </div>
+      <div class="series-post-body">
+        <div class="post-hook-block"><div class="post-hook-label">Opening Hook</div><div class="post-hook-text">${post.hook||''}</div></div>
+        ${post.key_points?.length?`<div class="post-points-block"><div class="post-points-label">Key Points to Cover</div>${post.key_points.map(p=>`<div class="post-point"><div class="point-dot"></div><div>${p}</div></div>`).join('')}</div>`:''}
+        <div class="post-caption-block"><div class="post-caption-label">Full Caption</div><div class="post-caption-text" id="pcaption-${i}">${post.caption||''}</div></div>
+        ${post.hashtags?.length?`<div class="post-hashtags">${post.hashtags.map(h=>`<span class="post-hashtag">${h}</span>`).join('')}</div>`:''}
+        ${post.posting_tip?`<div style="font-size:12px;color:var(--text-soft);margin-bottom:10px;padding:8px 12px;background:var(--bg);border-radius:7px;border-left:3px solid var(--orange)">💡 ${post.posting_tip}</div>`:''}
+        <div class="post-actions">
+          <button class="post-copy-btn" onclick="copyPostCaption(${i})">📋 Copy Caption</button>
+          <button class="post-use-caption-btn" onclick="useSeriesCaption(${i})">Use in Caption Writer →</button>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  // Auto-open first post
+  toggleSeriesPost(0);
+  document.getElementById('series-output').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleSeriesPost(i){
+  const card=document.getElementById('spost-'+i);
+  if(!card)return;
+  card.classList.toggle('open');
+}
+
+function copyPostCaption(i){
+  const el=document.getElementById('pcaption-'+i);
+  if(!el)return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    const btns=document.querySelectorAll('.post-copy-btn');
+    if(btns[i]){const o=btns[i].textContent;btns[i].textContent='✓ Copied!';setTimeout(()=>btns[i].textContent=o,2000);}
+  });
+}
+
+function copyAllCaptions(){
+  if(!state.seriesData?.posts)return;
+  const all=state.seriesData.posts.map((p,i)=>`=== Day ${p.day||i+1}: ${p.post_title} ===\n\n${p.caption}\n\n${p.hashtags?.join(' ')||''}`).join('\n\n---\n\n');
+  navigator.clipboard.writeText(all).then(()=>alert(`✓ All ${state.seriesData.posts.length} captions copied to clipboard!`));
+}
+
+function useSeriesCaption(i){
+  const post=state.seriesData?.posts?.[i];
+  if(!post)return;
+  switchMode('caption');
+  document.getElementById('post-idea').value=post.caption||post.hook||'';
+  updateCharCount();
+  setTimeout(()=>document.getElementById('caption-mode').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+// ─── FILE HANDLING ───
+function handleFileSelect(input,ctx){
+  const file=input.files[0];if(!file)return;
+  state.resumeFileType=file.name.split('.').pop().toLowerCase();
+  if(ctx==='analyser'){
+    document.getElementById('upload-zone').classList.add('has-file');
+    document.getElementById('file-info').style.display='flex';
+    document.getElementById('file-name-display').textContent=file.name;
+    document.getElementById('file-size-display').textContent=(file.size/1024).toFixed(1)+' KB';
+  }
+  const reader=new FileReader();
+  if(state.resumeFileType==='pdf'){reader.onload=e=>state.resumeText=e.target.result;reader.readAsDataURL(file);}
+  else{reader.onload=e=>state.resumeText=e.target.result;reader.readAsText(file);}
+}
+
+function removeFile(ctx){
+  state.resumeText='';state.resumeFileType=null;
+  if(ctx==='analyser'){
+    document.getElementById('resume-file').value='';
+    document.getElementById('upload-zone').classList.remove('has-file');
+    document.getElementById('file-info').style.display='none';
+    document.getElementById('resume-output').classList.remove('visible');
+  }
+}
+
+// Drag and drop
+document.addEventListener('DOMContentLoaded',()=>{
+  const zone=document.getElementById('upload-zone');
+  if(!zone)return;
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault();zone.classList.remove('drag-over');
+    const file=e.dataTransfer.files[0];if(!file)return;
+    const input=document.getElementById('resume-file');
+    const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;
+    handleFileSelect(input,'analyser');
+  });
+  addExpEntry();addEduEntry();
+});
+
+// ─── RESUME ANALYSER ───
+async function analyseResume(){
+  if(!state.resumeText){showError('Please upload your resume first.','resume');return;}
+  const btn=document.getElementById('resume-btn');
+  btn.disabled=true;btn.innerHTML='<div class="loading-spinner"></div> Reading your resume...';
+  document.getElementById('resume-output').classList.add('visible');
+  ['overview','posts','resume-tips','linkedin-tips'].forEach(p=>{const el=document.getElementById('stream-'+p);el.textContent='';el.classList.add('streaming');});
+
+  const goal=goalLabels[state.resumeGoal]||'build LinkedIn presence';
+  const target=document.getElementById('resume-target-domain').value;
+
+  let userContent;
+  if(state.resumeFileType==='pdf'){
+    const b64=state.resumeText.split(',')[1];
+    userContent=[{type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},{type:'text',text:`Analyse this resume. Goal: ${goal}.${target?' Target: '+target+'.':''} Return JSON.`}];
+  }else{
+    userContent=[{type:'text',text:`Resume:\n\n${state.resumeText.substring(0,8000)}\n\nGoal: ${goal}.${target?' Target: '+target+'.':''}`}];
+  }
+
+  const system=`Expert finance career coach for CA, CMA, CS, ACCA, MBA Finance professionals. Analyse the resume and return ONLY JSON (no markdown):
+{"profile_type":"...","career_stage":"...","domain":"...","years_exp":"...","strengths":["s1","s2","s3","s4"],"overview":"3-4 paragraph career narrative with specific details from resume","post_ideas":[{"type":"Insight","title":"..","hook":"..","angle":"..","why":".."},{"type":"Story","title":"..","hook":"..","angle":"..","why":".."},{"type":"Opinion","title":"..","hook":"..","angle":"..","why":".."},{"type":"Achievement","title":"..","hook":"..","angle":"..","why":".."},{"type":"Learning","title":"..","hook":"..","angle":"..","why":".."}],"resume_improvements":[{"priority":"critical","area":"..","issue":"..","fix":".."},{"priority":"important","area":"..","issue":"..","fix":".."},{"priority":"important","area":"..","issue":"..","fix":".."},{"priority":"nice","area":"..","issue":"..","fix":".."},{"priority":"nice","area":"..","issue":"..","fix":".."}],"linkedin_tips":[{"section":"Headline","current_gap":"..","recommendation":"..","why":".."},{"section":"About","current_gap":"..","recommendation":"..","why":".."},{"section":"Content Strategy","current_gap":"..","recommendation":"..","why":".."},{"section":"Skills Section","current_gap":"..","recommendation":"..","why":".."}]}`;
+
+  try{
+    const data=await callClaude(system,userContent);
+    if(data.error){showError('API error: '+(data.error.message||'error'),'resume');return;}
+    const raw=data.content.map(b=>b.text||'').join('');
+    let parsed;
+    try{parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());}
+    catch{document.getElementById('stream-overview').textContent=raw;return;}
+    state.analysedResume=parsed;
+    renderAnalysisResults(parsed);
+  }catch(e){
+    showError('Error: '+(e.message||'Please try again.'),'resume');
+    console.error('Analyser error:',e);
+  }finally{
+    btn.disabled=false;btn.innerHTML='✦ &nbsp; Analyse My Resume';
+    ['overview','posts','resume-tips','linkedin-tips'].forEach(p=>document.getElementById('stream-'+p).classList.remove('streaming'));
+  }
+}
+
+function renderAnalysisResults(d){
+  const ov=document.getElementById('stream-overview');
+  ov.classList.remove('streaming');ov.style.whiteSpace='normal';
+  ov.innerHTML=`
+    <div style="background:linear-gradient(135deg,var(--violet-pale),var(--blue-palest));border:1.5px solid #c4b5fd;border-radius:12px;padding:15px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+      <span style="font-size:26px">👤</span>
+      <div><div style="font-size:15px;font-weight:800;color:var(--navy)">${d.profile_type||'Finance Professional'}</div>
+      <div style="font-size:12px;color:var(--text-soft);margin-top:2px">${d.career_stage||''} · ${d.domain||''} · ${d.years_exp?d.years_exp+' yrs':''}</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+      ${(d.strengths||[]).map(s=>`<div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:7px"><span style="color:var(--green);font-weight:800">✓</span><span style="font-size:13px;font-weight:600">${s}</span></div>`).join('')}
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:15px">
+      <div style="font-size:11px;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:9px">Career Assessment</div>
+      <div style="font-size:14px;line-height:1.8;color:var(--text)">${d.overview||''}</div>
+    </div>`;
+
+  const po=document.getElementById('stream-posts');
+  po.classList.remove('streaming');po.style.whiteSpace='normal';
+  po.innerHTML=`<p style="font-size:13px;color:var(--text-soft);margin-bottom:12px;line-height:1.55">Generated from your actual resume.</p>`+
+  (d.post_ideas||[]).map(i=>`
+    <div style="background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:15px;margin-bottom:10px;position:relative;overflow:hidden">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--violet)"></div>
+      <div style="margin-left:10px">
+        <div style="font-size:10px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">${i.type||''}</div>
+        <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px">${i.title||''}</div>
+        <div style="font-size:13px;color:var(--text-mid);line-height:1.6;font-style:italic;margin-bottom:6px">"${i.hook||''}"</div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:9px">${i.why||''}</div>
+        <button onclick="usePostIdea('${(i.type||'').replace(/'/g,"\\'")}','${(i.title||'').replace(/'/g,"\\'")}','${(i.hook||'').replace(/'/g,"\\'")}','${(i.angle||'').replace(/'/g,"\\'")}')" style="padding:6px 12px;border-radius:6px;border:1px solid #c4b5fd;background:var(--violet-pale);color:var(--violet);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Use this idea →</button>
+      </div>
+    </div>`).join('');
+
+  const pc={critical:{l:'!',c:'#dc2626',t:'Must Fix'},important:{l:'▲',c:'var(--amber)',t:'Important'},nice:{l:'✓',c:'var(--green)',t:'Nice to Have'}};
+  const rt=document.getElementById('stream-resume-tips');
+  rt.classList.remove('streaming');rt.style.whiteSpace='normal';
+  rt.innerHTML=`<p style="font-size:13px;color:var(--text-soft);margin-bottom:12px">Specific improvements from your resume.</p>`+
+  (d.resume_improvements||[]).map(item=>{const cfg=pc[item.priority]||pc.nice;return`
+    <div style="display:flex;gap:11px;padding:13px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:9px;align-items:flex-start">
+      <div style="width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:${cfg.c}20;color:${cfg.c}">${cfg.l}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px"><span style="font-size:13px;font-weight:800;color:var(--navy)">${item.area||''}</span><span style="font-size:10px;font-weight:700;color:${cfg.c};background:${cfg.c}15;border-radius:100px;padding:2px 7px">${cfg.t}</span></div>
+        <div style="font-size:12px;color:var(--text-soft);margin-bottom:5px">${item.issue||''}</div>
+        <div style="font-size:13px;font-weight:600;background:var(--white);border:1px solid var(--border);border-radius:7px;padding:7px 11px">💡 ${item.fix||''}</div>
+      </div>
+    </div>`;}).join('');
+
+  const lt=document.getElementById('stream-linkedin-tips');
+  lt.classList.remove('streaming');lt.style.whiteSpace='normal';
+  lt.innerHTML=`<p style="font-size:13px;color:var(--text-soft);margin-bottom:12px">Profile optimisation based on your background.</p>`+
+  (d.linkedin_tips||[]).map(tip=>`
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:10px">
+      <div style="font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">📌 ${tip.section||''}</div>
+      <div style="font-size:12px;color:var(--red);background:var(--red-pale);border-radius:6px;padding:7px 11px;margin-bottom:8px">Gap: ${tip.current_gap||''}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Recommendation</div>
+      <div style="font-size:13px;line-height:1.6;background:var(--white);border:1px solid var(--border);border-radius:7px;padding:9px 12px;margin-bottom:6px">${tip.recommendation||''}</div>
+      <div style="font-size:12px;color:var(--text-soft);font-style:italic">Why: ${tip.why||''}</div>
+    </div>`).join('');
+
+  document.getElementById('resume-output').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function usePostIdea(type,title,hook,angle){
+  switchMode('caption');
+  const typeMap={Insight:'insight',Story:'story',Opinion:'opinion',Achievement:'achievement',Learning:'learning',Job:'job'};
+  const val=typeMap[type]||'insight';
+  document.querySelectorAll('.post-type-btn').forEach(b=>b.classList.remove('active'));
+  const match=document.querySelector(`.post-type-btn[onclick*="'${val}'"]`);
+  if(match){match.classList.add('active');state.postType=val;}
+  document.getElementById('post-idea').value=`${title}\n\nHook idea: ${hook}\n\nAngle: ${angle}`;
+  updateCharCount();
+  setTimeout(()=>document.getElementById('caption-mode').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function importResumeToBuilder(){
+  switchMode('builder');
+  if(state.analysedResume){
+    const d=state.analysedResume;
+    if(d.profile_type) document.getElementById('rb-title').value=d.profile_type;
+  }
+}
+
+// ─── RESUME BUILDER ───
+function gotoStep(n){
+  document.querySelectorAll('.builder-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('bpanel-'+n).classList.add('active');
+  document.querySelectorAll('.step-item').forEach((s,i)=>{s.className='step-item'+(i===n?' active':i<n?' done':'');});
+  currentStep=n;
+  if(n===5)buildPreview();
+}
+function nextStep(){if(currentStep<5)gotoStep(currentStep+1);}
+function prevStep(){if(currentStep>0)gotoStep(currentStep-1);}
+
+async function polishSummary(){
+  const raw=document.getElementById('rb-summary-raw').value.trim();
+  if(!raw){alert('Please write something first.');return;}
+  const btn=document.getElementById('summary-ai-btn');
+  btn.disabled=true;btn.innerHTML='<div class="loading-spinner"></div> Polishing...';
+  const domain=domainLabels[state.rbDomain]||'Finance';
+  document.getElementById('summary-ai-result').style.display='block';
+  const out=document.getElementById('summary-output');
+  out.textContent='';out.classList.add('streaming');
+  const system=`Finance resume writer. Rewrite into a polished 3-4 line professional summary for a ${domain} professional: open with years of experience and qualification, highlight 2-3 key strengths with finance language, mention tools, close with career aspiration. Factual, no fluff. Return only the polished text.`;
+  try{
+    const data=await callClaude(system,raw,300);
+    out.textContent=data.content?.map(b=>b.text||'').join('')||'';
+    out.classList.remove('streaming');
+  }catch(e){out.textContent='Error — please try again.';out.classList.remove('streaming');}
+  finally{btn.disabled=false;btn.innerHTML='✦ &nbsp; Polish with AI';}
+}
+function acceptSummary(){document.getElementById('rb-summary-final').value=document.getElementById('summary-output').textContent;}
+
+let expCount=0,bulletCount=0,eduCount=0;
+function addExpEntry(){
+  const id=++expCount;
+  const div=document.createElement('div');
+  div.className='exp-entry';div.id='exp-entry-'+id;
+  div.innerHTML=`
+    <div class="exp-entry-header"><div class="exp-entry-title">Experience #${id}</div><button class="exp-entry-remove" onclick="document.getElementById('exp-entry-${id}').remove()">✕</button></div>
+    <div class="form-grid">
+      <div class="form-row"><label>Job Title / Role</label><input type="text" id="exp-role-${id}" placeholder="e.g. FP&A Consultant"></div>
+      <div class="form-row"><label>Company / Firm</label><input type="text" id="exp-company-${id}" placeholder="e.g. Deloitte"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Start Date</label><input type="text" id="exp-from-${id}" placeholder="e.g. Jan 2021"></div>
+      <div class="form-row"><label>End Date</label><input type="text" id="exp-to-${id}" placeholder="e.g. Present"></div>
+    </div>
+    <div class="section-label" style="margin-top:14px">Key Responsibilities / Achievements</div>
+    <div id="bullets-${id}"></div>
+    <button class="add-btn" style="margin-top:8px" onclick="addBullet(${id})">+ Add Bullet Point</button>`;
+  document.getElementById('exp-entries').appendChild(div);
+  addBullet(id);
+}
+
+function addBullet(expId){
+  const bid=++bulletCount;
+  const container=document.getElementById('bullets-'+expId);
+  const row=document.createElement('div');
+  row.className='bullet-row';row.id='bullet-row-'+bid;
+  row.innerHTML=`
+    <div style="flex:1">
+      <textarea id="bullet-raw-${bid}" placeholder="e.g. helped with budget and variance work for the team" style="min-height:52px;font-size:13px" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+      <div class="bullet-polished" id="bullet-polished-${bid}"></div>
+    </div>
+    <button class="polish-btn" id="polish-btn-${bid}" onclick="polishBullet(${bid},${expId})" title="AI Polish">✦</button>`;
+  container.appendChild(row);
+}
+
+async function polishBullet(bid,expId){
+  const raw=document.getElementById('bullet-raw-'+bid)?.value.trim();
+  if(!raw)return;
+  const btn=document.getElementById('polish-btn-'+bid);
+  btn.disabled=true;btn.textContent='...';
+  const domain=domainLabels[state.rbDomain]||'Finance';
+  const role=document.getElementById('exp-role-'+expId)?.value||'Finance Professional';
+  const system=`Finance resume writer. Rewrite this bullet for a ${domain} role (${role}). Strong action verb. Add metrics if missing (flag with [~]). 1 line max. Return only the bullet — no dash, no quotes.`;
+  try{
+    const data=await callClaude(system,raw,300);
+    const txt=data.content?.map(b=>b.text||'').join('')||'';
+    const polished=document.getElementById('bullet-polished-'+bid);
+    polished.textContent='▸ '+txt;polished.classList.add('visible');
+  }catch(e){console.error(e);}
+  finally{btn.disabled=false;btn.textContent='✦';}
+}
+
+function addEduEntry(){
+  const id=++eduCount;
+  const div=document.createElement('div');
+  div.className='exp-entry';div.id='edu-entry-'+id;
+  div.innerHTML=`
+    <div class="exp-entry-header"><div class="exp-entry-title">Education / Certification #${id}</div><button class="exp-entry-remove" onclick="document.getElementById('edu-entry-${id}').remove()">✕</button></div>
+    <div class="form-grid">
+      <div class="form-row"><label>Degree / Qualification</label><input type="text" id="edu-deg-${id}" placeholder="e.g. CA Final, CMA, CS, ACCA, MBA Finance, B.Com"></div>
+      <div class="form-row"><label>Institution / Board</label><input type="text" id="edu-inst-${id}" placeholder="e.g. ICAI, ICMAI, ICSI, ACCA Global, IIM"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Year</label><input type="text" id="edu-year-${id}" placeholder="e.g. 2019"></div>
+      <div class="form-row"><label>Result <span class="opt">optional</span></label><input type="text" id="edu-grade-${id}" placeholder="e.g. All India Rank 42, 78%"></div>
+    </div>`;
+  document.getElementById('edu-entries').appendChild(div);
+}
+
+function buildAndPreview(){gotoStep(5);}
+
+function buildPreview(){
+  const name=document.getElementById('rb-name')?.value||'Your Name';
+  const title=document.getElementById('rb-title')?.value||'Finance Professional';
+  const email=document.getElementById('rb-email')?.value||'';
+  const phone=document.getElementById('rb-phone')?.value||'';
+  const loc=document.getElementById('rb-location')?.value||'';
+  const linkedin=document.getElementById('rb-linkedin')?.value||'';
+  const summary=document.getElementById('rb-summary-final')?.value||'';
+  const techSkills=document.getElementById('rb-tech-skills')?.value||'';
+  const finSkills=document.getElementById('rb-finance-skills')?.value||'';
+  const softSkills=document.getElementById('rb-soft-skills')?.value||'';
+  const langs=document.getElementById('rb-languages')?.value||'';
+
+  let expHTML='';
+  document.querySelectorAll('.exp-entry[id^="exp-entry-"]').forEach(entry=>{
+    const id=entry.id.replace('exp-entry-','');
+    const role=document.getElementById('exp-role-'+id)?.value||'';
+    const company=document.getElementById('exp-company-'+id)?.value||'';
+    const from=document.getElementById('exp-from-'+id)?.value||'';
+    const to=document.getElementById('exp-to-'+id)?.value||'';
+    if(!role&&!company)return;
+    let bulletsHTML='';
+    entry.querySelectorAll('[id^="bullet-row-"]').forEach(brow=>{
+      const bid=brow.id.replace('bullet-row-','');
+      const polished=document.getElementById('bullet-polished-'+bid);
+      const raw=document.getElementById('bullet-raw-'+bid);
+      const txt=polished?.classList.contains('visible')?polished.textContent.replace('▸ ',''):(raw?.value||'');
+      if(txt.trim()) bulletsHTML+=`<li>${txt.trim()}</li>`;
+    });
+    expHTML+=`<div class="rp-exp-item"><div class="rp-exp-header"><span class="rp-exp-role">${role}</span><span class="rp-exp-dates">${from}${to?' – '+to:''}</span></div><div class="rp-exp-company">${company}</div>${bulletsHTML?`<ul class="rp-bullets">${bulletsHTML}</ul>`:''}</div>`;
+  });
+
+  let eduHTML='';
+  document.querySelectorAll('.exp-entry[id^="edu-entry-"]').forEach(entry=>{
+    const id=entry.id.replace('edu-entry-','');
+    const deg=document.getElementById('edu-deg-'+id)?.value||'';
+    const inst=document.getElementById('edu-inst-'+id)?.value||'';
+    const year=document.getElementById('edu-year-'+id)?.value||'';
+    const grade=document.getElementById('edu-grade-'+id)?.value||'';
+    if(!deg)return;
+    eduHTML+=`<div class="rp-edu-item"><div class="rp-edu-deg">${deg}${year?' ('+year+')':''}</div><div class="rp-edu-inst">${inst}${grade?' · '+grade:''}</div></div>`;
+  });
+
+  const allSkills=[...techSkills.split(','),...finSkills.split(','),...softSkills.split(',')].map(s=>s.trim()).filter(Boolean);
+  document.getElementById('resume-preview-content').innerHTML=`
+    <div class="rp-header"><div class="rp-name">${name}</div><div class="rp-role">${title}</div>
+    <div class="rp-contact">${email?`<span>✉ ${email}</span>`:''} ${phone?`<span>📞 ${phone}</span>`:''} ${loc?`<span>📍 ${loc}</span>`:''} ${linkedin?`<span>🔗 ${linkedin}</span>`:''}</div></div>
+    ${summary?`<div class="rp-section-title">Professional Summary</div><div class="rp-summary">${summary}</div>`:''}
+    ${expHTML?`<div class="rp-section-title">Work Experience</div>${expHTML}`:''}
+    ${eduHTML?`<div class="rp-section-title">Education & Certifications</div>${eduHTML}`:''}
+    ${allSkills.length?`<div class="rp-section-title">Skills</div><div class="rp-skills-wrap">${allSkills.map(s=>`<span class="rp-skill-tag">${s}</span>`).join('')}</div>`:''}
+    ${langs?`<div class="rp-section-title">Languages</div><div class="rp-skills-wrap">${langs.split(',').map(l=>`<span class="rp-skill-tag">${l.trim()}</span>`).join('')}</div>`:''}`;
+  document.getElementById('resume-preview-section').classList.add('visible');
+}
+
+function copyResumeText(){navigator.clipboard.writeText(document.getElementById('resume-preview-content').innerText).then(()=>alert('Resume text copied!'));}
+
+function printResume(){
+  const content=document.getElementById('resume-preview-content').outerHTML;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Resume — FINPresence</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fraunces:wght@700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Plus Jakarta Sans',sans-serif;padding:32px;max-width:720px;margin:0 auto;color:#1a2b45;}.rp-header{border-bottom:2px solid #2563eb;padding-bottom:14px;margin-bottom:16px;}.rp-name{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#1e3a5f;}.rp-role{font-size:13px;color:#2563eb;font-weight:700;margin:3px 0;}.rp-contact{font-size:11px;color:#6b8099;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}.rp-section-title{font-size:10px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.12em;margin:16px 0 7px;border-left:3px solid #2563eb;padding-left:8px;}.rp-summary{font-size:12px;line-height:1.7;}.rp-exp-item{margin-bottom:13px;}.rp-exp-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;}.rp-exp-role{font-size:13px;font-weight:800;color:#1e3a5f;}.rp-exp-dates{font-size:11px;color:#6b8099;}.rp-exp-company{font-size:12px;font-weight:600;color:#2563eb;margin-bottom:4px;}.rp-bullets{list-style:none;padding:0;}.rp-bullets li{font-size:12px;line-height:1.6;padding:2px 0 2px 12px;position:relative;}.rp-bullets li::before{content:'▸';position:absolute;left:0;color:#2563eb;font-size:10px;top:4px;}.rp-edu-item{margin-bottom:7px;}.rp-edu-deg{font-size:12px;font-weight:800;color:#1e3a5f;}.rp-edu-inst{font-size:11px;color:#6b8099;}.rp-skills-wrap{display:flex;flex-wrap:wrap;gap:5px;}.rp-skill-tag{background:#dbeafe;border-radius:100px;padding:3px 8px;font-size:11px;color:#1e3a5f;font-weight:600;}@media print{body{padding:16px;}}</style></head><body>${content}</body></html>`);
+  w.document.close();setTimeout(()=>w.print(),500);
+}
+</script>
+</body>
+</html>
